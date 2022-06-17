@@ -27,17 +27,19 @@ CalculateVacationDays(employee.hiringDate, employee.position);
 Now, let's say we need to call that function from somewhere where the employee object is not available:
 Using object:
 ```
-public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other parameters */)
+public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other parameters */) {
     Employee employee = new Employee();
     employee.hiringDate = hiringDate
     employee.position = jobPosition;
     CalculateVacationDays(employee);
+}
 ```
 
 Using primitive types:
 ```
-public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other parameters */)
+public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other parameters */) {
     CalculateVacationDays(hiringDate, jobPosition);
+}
 ```
 
 I think having to create an employee object just to use that function is something that definitely I want to avoid: it's ugly, it increases coupling so the complexity also increases. Having to create an employee also means that you have to go to the details of the `CalculateVacationsDays` and see what data from the employee the function is using.
