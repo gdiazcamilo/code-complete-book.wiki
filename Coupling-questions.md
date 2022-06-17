@@ -1,6 +1,6 @@
 ### When creating a function, is it better to receive single parameters or to pass an object with the required data?
 
-A general rule of thumb is to create functions that receive primitive data types as parameters. This way the whoever is calling the function doesn't need to know about any objects and this helps to keep loose coupling because the connection between the calling module and the function is obvious and visible. This also allows the function to be reutilized easily.
+A general rule of thumb is to create functions that receive primitive data types as parameters. This way whoever is calling the function doesn't need to know about any objects and this helps to keep loose coupling because the connection between the calling module and the function is obvious and visible. This also allows the function to be reutilized easily.
 
 On the other hand, one could argue that if we need to add an extra parameter, then we need to go everywhere the function is being called and add a new parameter. If we were using an object, and supposing the object has the new required data by the function available, we just need to modify the body of the function. Mmm... seems something to ponder...
 
@@ -28,16 +28,16 @@ Now, let's say we need to call that function from somewhere where the employee o
 Using object:
 ```
 public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other parameters */)
-Employee employee = new Employee();
-employee.hiringDate = hiringDate
-employee.position = jobPosition;
-CalculateVacationDays(employee);
+    Employee employee = new Employee();
+    employee.hiringDate = hiringDate
+    employee.position = jobPosition;
+    CalculateVacationDays(employee);
 ```
 
 Using primitive types:
 ```
 public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other parameters */)
-CalculateVacationDays(hiringDate, jobPosition);
+    CalculateVacationDays(hiringDate, jobPosition);
 ```
 
 I think having to create an employee object just to use that function is something that definitely I want to avoid: it's ugly, it increases coupling so the complexity also increases. Having to create an employee also means that you have to go to the details of the `CalculateVacationsDays` and see what data from the employee the function is using.
