@@ -44,5 +44,6 @@ public void SomeOtherFunction(DateTime hiringDate, string jobPosition /* other p
 
 I think having to create an employee object just to use that function is something that definitely I want to avoid: it's ugly, it increases coupling so the complexity also increases. Having to create an employee also means that you have to go to the details of the `CalculateVacationsDays` and see what data from the employee the function is using.
 So, I think is better to use primitive types, and if a new parameter is needed then go everywhere where the function is called.
+If we need to add a new parameter, it's possible anyway that the employee object doesn't have it, so we would need to go everywhere where the function is called and modify it (the same the happens when you want to add a new parameter and the method uses primitive types), so it seems you can the bad part without the good parts when passing objects.
 
 Another thing we could argue is by using an object we can make validations inside the `CalculateVacationsDays` like ensuring the employee is not null or so. That sounds like something to consider, but I think that exceptions should be handled separately. And that's something I don't have very clear yet... What I know is that the architecture definition should specify where (at what layer) the exceptions and validations are going to be handled.
